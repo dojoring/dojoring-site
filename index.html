@@ -3,90 +3,278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DojoRing — Despertador de Artes Marciales con IA</title>
+  <title>DojoRing — Alarma Marcial con Cámara IA | 100% Gratis</title>
+  <meta name="description" content="Despertador de Artes Marciales y HIIT con estética Pixel Art 16-bit. Apagá la alarma completando patadas, puños o sentadillas frente a la cámara IA 100% offline. Sin anuncios ni suscripciones." />
+  <meta name="theme-color" content="#0E132B" />
+
+  <!-- Open Graph / WhatsApp / Reddit / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dojoring.github.io/dojoring-site/" />
+  <meta property="og:title" content="DojoRing — Alarma Marcial con Cámara IA (100% Gratis)" />
+  <meta property="og:description" content="Cuando suena la campana, entrás al dojo. Completá patadas, puños o HIIT frente a la cámara IA local para apagar la alarma. Pixel Art 16-bit, offline y sin anuncios." />
+  <meta property="og:image" content="https://dojoring.github.io/dojoring-site/assets/og-banner.png" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@dojoringapp" />
+  <meta name="twitter:title" content="DojoRing — AI Martial Arts Alarm Clock (100% Free)" />
+  <meta name="twitter:description" content="16-bit Pixel Art alarm clock that only stops when you complete kicks, punches, or HIIT tracked by on-device AI camera. Offline, no ads, no subscriptions." />
+  <meta name="twitter:image" content="https://dojoring.github.io/dojoring-site/assets/og-banner.png" />
+
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
       --bg: #0E132B;
       --surface: #182144;
+      --surface-2: #121A38;
       --gold: #F4C04E;
       --gold-dark: #C27622;
       --cyan: #38BDF8;
       --text: #F8FAFC;
       --muted: #A5B4D4;
-      --outline: #0F1028;
+      --outline: #090D1F;
+      --border: rgba(244, 192, 78, 0.38);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1A2552 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #1D295B 0%, var(--bg) 55%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.6;
     }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px; text-align: center; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 32px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand img {
+      width: 44px; height: 44px; border-radius: 10px;
+      border: 1.5px solid var(--border); image-rendering: pixelated;
+    }
+    .brand span { font-weight: 800; font-size: 1.25rem; color: var(--gold); letter-spacing: 0.3px; }
+    .lang-toggle {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 4px;
+    }
+    .lang-btn {
+      background: transparent; border: 0; color: var(--muted); font-weight: 700;
+      padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 0.85rem;
+    }
+    .lang-btn.active { background: var(--gold); color: var(--outline); }
+
+    .hero { text-align: center; padding: 12px 0 28px; }
+    .hero-logo {
+      width: 112px; height: 112px; image-rendering: pixelated;
+      margin-bottom: 14px; filter: drop-shadow(0 8px 24px rgba(244, 192, 78, 0.25));
+    }
     .badge {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      background: rgba(244, 192, 78, 0.14); border: 1px solid rgba(244, 192, 78, 0.5);
-      color: var(--gold); font-weight: 700; font-size: 0.85rem; margin-bottom: 18px;
+      display: inline-block; padding: 6px 16px; border-radius: 999px;
+      background: rgba(244, 192, 78, 0.14); border: 1px solid rgba(244, 192, 78, 0.55);
+      color: var(--gold); font-weight: 700; font-size: 0.85rem; margin-bottom: 16px;
     }
     h1 {
       font-size: clamp(2.2rem, 6vw, 3.6rem);
       color: var(--gold);
       text-shadow: 0 4px 0 var(--outline);
       margin-bottom: 14px;
+      line-height: 1.1;
     }
-    p.lead { color: var(--muted); font-size: 1.15rem; max-width: 620px; margin: 0 auto 32px; }
+    p.lead { color: var(--muted); font-size: 1.12rem; max-width: 660px; margin: 0 auto 28px; }
+
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .cta-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 30px; border-radius: 14px;
+      background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+      color: var(--outline); font-weight: 800; font-size: 1.05rem; text-decoration: none;
+      border: 2px solid var(--outline); box-shadow: 0 5px 0 var(--outline);
+      transition: transform 0.12s ease;
+    }
+    .cta-primary:hover { transform: translateY(-2px); }
+    .cta-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 22px; border-radius: 14px;
+      background: var(--surface); color: var(--text); font-weight: 700;
+      text-decoration: none; border: 1.5px solid var(--border);
+    }
+    .cta-secondary:hover { border-color: var(--gold); }
+    .subnote { font-size: 0.88rem; color: var(--muted); }
+
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px; margin: 32px 0; text-align: left;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px; margin: 40px 0; text-align: left;
     }
     .card {
-      background: var(--surface); border: 2px solid rgba(244, 192, 78, 0.45);
-      border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 20px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
-    .card h3 { color: var(--gold); margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    .cta {
-      display: inline-block; padding: 14px 28px; border-radius: 12px;
-      background: linear-gradient(180deg, var(--gold), var(--gold-dark));
-      color: var(--outline); font-weight: 800; text-decoration: none;
-      border: 2px solid var(--outline); box-shadow: 0 4px 0 var(--outline);
-      margin: 8px;
+    .card h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.05rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    .section-title {
+      text-align: center; color: var(--gold); font-size: 1.45rem;
+      margin: 44px 0 18px; letter-spacing: 0.2px;
     }
-    footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-bottom: 42px;
+    }
+    .gallery figure {
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 10px; text-align: center;
+    }
+    .gallery img {
+      width: 100%; height: auto; border-radius: 12px; display: block;
+    }
+    .gallery figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 8px; font-weight: 600; }
+
+    .socials {
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 24px 20px; text-align: center; margin-top: 12px;
+    }
+    .socials h2 { color: var(--gold); font-size: 1.2rem; margin-bottom: 14px; }
+    .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .social-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--bg); border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--text); text-decoration: none; font-weight: 700; font-size: 0.92rem;
+    }
+    .social-pill:hover { border-color: var(--gold); color: var(--gold); }
+
+    footer {
+      margin-top: 44px; text-align: center; color: var(--muted); font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.08); padding-top: 22px;
+    }
     footer a { color: var(--cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    [data-lang="en"] { display: none; }
+    body.en [data-lang="es"] { display: none; }
+    body.en [data-lang="en"] { display: initial; }
+    body.en .block-en { display: block; }
+    body.en .block-es { display: none; }
+    .block-en { display: none; }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="badge">Dojo Místico • Pixel Art 16-bit • 100% Gratis</div>
-    <h1>DojoRing</h1>
-    <p class="lead">
-      El despertador inteligente que se apaga únicamente cuando completás tu desafío de
-      Artes Marciales o HIIT frente a la cámara IA de tu teléfono. Sin suscripciones, sin guardar video.
-    </p>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="DojoRing" />
+        <span>DojoRing</span>
+      </a>
+      <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+        <button class="lang-btn active" id="btn-es" type="button" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </header>
 
-    <div class="grid">
-      <div class="card">
-        <h3>🥋 Cámara IA On-Device</h3>
-        <p>Detección de movimiento en tiempo real 100% en tu dispositivo. Nunca grabamos ni subimos fotos ni videos a ningún servidor.</p>
+    <section class="hero">
+      <img class="hero-logo" src="logo.png" alt="Logo oficial DojoRing" />
+      <div class="badge">
+        <span data-lang="es">Pixel Art 16-bit &bull; 100% Gratis &bull; Sin Anuncios &bull; Offline</span>
+        <span data-lang="en">16-bit Pixel Art &bull; 100% Free &bull; No Ads &bull; Offline</span>
       </div>
-      <div class="card">
-        <h3>🔥 Rachas y Cinturones</h3>
-        <p>Subí desde Cinturón Blanco hasta Cinturón Negro Maestro acumulando XP cada mañana con patadas, combos de puños, sentadillas y burpees.</p>
-      </div>
-      <div class="card">
-        <h3>🏆 Ranking Regional LATAM</h3>
-        <p>Competí de forma justa con reglas anti-cheat en el servidor, avatares pixel art 16-bit y vinculación opcional con Google.</p>
-      </div>
-    </div>
+      <h1>DojoRing</h1>
+      <p class="lead block-es">
+        El despertador de Artes Marciales y HIIT que solo se apaga cuando completás patadas,
+        puños, sentadillas o burpees frente a la cámara IA de tu teléfono. Sin suscripciones ni rastreo.
+      </p>
+      <p class="lead block-en">
+        The Martial Arts &amp; HIIT alarm clock that only stops ringing when you complete kicks,
+        punches, squats, or burpees tracked by on-device AI camera. No ads, no subscriptions.
+      </p>
 
-    <a class="cta" href="privacy.html">Política de Privacidad</a>
-    <a class="cta" href="delete-account.html">Eliminar Cuenta</a>
+      <div class="cta-row">
+        <a class="cta-primary" href="https://play.google.com/store/apps/details?id=com.dojoring.alarm" target="_blank" rel="noopener">
+          ▶ <span data-lang="es">Descargar Beta en Google Play</span><span data-lang="en">Get Open Beta on Google Play</span>
+        </a>
+        <a class="cta-secondary" href="privacy.html">
+          <span data-lang="es">Política de Privacidad</span><span data-lang="en">Privacy Policy</span>
+        </a>
+      </div>
+      <div class="subnote">
+        <span data-lang="es">Android 8.0+ &bull; Prueba abierta gratuita &bull; Procesamiento de cámara 100% local</span>
+        <span data-lang="en">Android 8.0+ &bull; Free Open Beta &bull; 100% On-Device Camera AI</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h3>🥋 <span data-lang="es">Cámara IA 100% Local</span><span data-lang="en">100% On-Device AI Camera</span></h3>
+        <p class="block-es">Conteo en tiempo real de patadas frontales, laterales, con salto, puños, sentadillas y burpees. Nunca grabamos ni subimos video.</p>
+        <p class="block-en">Real-time tracking for front kicks, side kicks, jump kicks, punches, squats &amp; burpees. Zero photos or videos ever saved or uploaded.</p>
+      </div>
+      <div class="card">
+        <h3>🔥 <span data-lang="es">Rachas y Cinturones</span><span data-lang="en">Streaks &amp; Belt Ranks</span></h3>
+        <p class="block-es">Sumá XP cada mañana y ascendé desde Cinturón Blanco hasta Cinturón Negro Maestro con 8 tonos 16-bit originales.</p>
+        <p class="block-en">Earn XP every morning and level up from White Belt to Black Belt Master with 8 original 16-bit alarm tones.</p>
+      </div>
+      <div class="card">
+        <h3>🏆 <span data-lang="es">Ranking Regional Opcional</span><span data-lang="en">Optional Regional Ranking</span></h3>
+        <p class="block-es">Usá todas las alarmas 100% offline sin cuenta, o unite opcionalmente al Ranking con avatares Pixel Art y juego limpio.</p>
+        <p class="block-en">Use all alarms 100% offline without an account, or optionally join the leaderboard with 16-bit avatars and fair-play rules.</p>
+      </div>
+    </section>
+
+    <h2 class="section-title">
+      <span data-lang="es">Mirá DojoRing en acción</span>
+      <span data-lang="en">See DojoRing in Action</span>
+    </h2>
+    <section class="gallery">
+      <figure>
+        <img src="assets/shot-1.png" alt="Alarmas DojoRing" loading="lazy" />
+        <figcaption><span data-lang="es">Alarmas Pixel Art</span><span data-lang="en">Pixel Art Alarms</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/shot-2.png" alt="Arena Test Your Might" loading="lazy" />
+        <figcaption><span data-lang="es">Arena: Artes Marciales &amp; HIIT</span><span data-lang="en">Arena: Martial Arts &amp; HIIT</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/shot-3.png" alt="Rachas y Cinturones" loading="lazy" />
+        <figcaption><span data-lang="es">Rachas y Cinturones</span><span data-lang="en">Streaks &amp; Belts</span></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/shot-4.png" alt="Ranking Regional" loading="lazy" />
+        <figcaption><span data-lang="es">Ranking Regional</span><span data-lang="en">Regional Leaderboard</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="socials">
+      <h2>
+        <span data-lang="es">Sumate a la comunidad DojoRing</span>
+        <span data-lang="en">Join the DojoRing Community</span>
+      </h2>
+      <div class="social-links">
+        <a class="social-pill" href="https://www.tiktok.com/@dojoring" target="_blank" rel="noopener">TikTok @dojoring</a>
+        <a class="social-pill" href="https://x.com/dojoringapp" target="_blank" rel="noopener">X @dojoringapp</a>
+        <a class="social-pill" href="https://www.youtube.com/channel/UCjd7XIEW12eLO0teLNNETtw" target="_blank" rel="noopener">YouTube</a>
+        <a class="social-pill" href="https://www.reddit.com/user/dojoring/" target="_blank" rel="noopener">Reddit u/dojoring</a>
+      </div>
+    </section>
 
     <footer>
-      <p>DojoRing v2.4.0 &bull; <a href="privacy.html">Privacidad</a> &bull; <a href="delete-account.html">Eliminación de Datos</a> &bull; <a href="mailto:dojoring.app@gmail.com">dojoring.app@gmail.com</a></p>
+      <p>
+        DojoRing v2.5.2 &bull;
+        <a href="privacy.html"><span data-lang="es">Privacidad</span><span data-lang="en">Privacy</span></a> &bull;
+        <a href="delete-account.html"><span data-lang="es">Eliminación de Datos</span><span data-lang="en">Account Deletion</span></a> &bull;
+        <a href="mailto:dojoring.app@gmail.com">dojoring.app@gmail.com</a>
+      </p>
     </footer>
-  </main>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.classList.toggle('en', lang === 'en');
+      document.documentElement.lang = lang;
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('en')) {
+      setLang('en');
+    }
+  </script>
 </body>
 </html>
